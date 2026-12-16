@@ -599,7 +599,19 @@ const firstRun = !location.hash && !store.get('tutDone', false);
 fromHash();
 ensure2D();
 applyWins();
-if (firstRun) setTimeout(startTour, 300);
+/* upozornění na mobilu: jednou, s možností poslat si odkaz; průvodce až po zavření */
+const isMobile = (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820) || /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
+if (isMobile && !store.get('mobWarned', false)) {
+  const url = location.origin + location.pathname, subj = 'Simulátor stykačů – otevřít na počítači';
+  $('#mobMail').href = 'mailto:?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent('Simulátor stykačů (výuka stykačových zapojení), otevřít na počítači:\n' + url);
+  if (navigator.share) { $('#mobShare').hidden = false; $('#mobShare').onclick = () => navigator.share({ title: 'Simulátor stykačů', text: subj, url }).catch(() => { }); }
+  $('#mobCopy').onclick = () => {
+    const ok = () => { $('#mobCopy').textContent = '✓ Odkaz zkopírován'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, () => prompt('Zkopírujte odkaz:', url)); else prompt('Zkopírujte odkaz:', url);
+  };
+  $('#mobGo').onclick = () => { store.set('mobWarned', true); $('#mob').hidden = true; if (firstRun) setTimeout(startTour, 300); };
+  $('#mob').hidden = false;
+} else if (firstRun) setTimeout(startTour, 300);
 requestAnimationFrame(loop);
 window.stykace = { S, tick, runTest, setLay, startTour, endTour, tour, get eng() { return S.eng; }, get user() { return user; }, setUser(v) { user = v; wiresChanged(); }, ready: () => loading3d, cb: mkCb, addDev, FREE };
 })();

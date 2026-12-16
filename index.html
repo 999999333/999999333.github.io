@@ -220,13 +220,15 @@ ol.steps b{display:block}
 #tour.nudge{animation:tnudge .35s}@keyframes tnudge{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 #tour .skip{background:none;border:0;color:var(--mute);text-decoration:underline;padding:4px;font-size:13px}
 /* výsledek kontroly */
-.rmod{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#0007;animation:fadein .15s}
-.rcard{width:min(450px,calc(100vw - 30px));background:var(--paper);border-radius:18px;padding:22px 24px 18px;text-align:center;box-shadow:0 20px 50px #0008;animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
+.rmod{position:fixed;left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;z-index:70;display:grid;place-items:center;background:#0007;animation:fadein .15s}
+.rcard{width:min(450px,calc(100% - 30px));box-sizing:border-box;background:var(--paper);border-radius:18px;padding:22px 24px 18px;text-align:center;box-shadow:0 20px 50px #0008;animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
 .remo{font-size:56px;line-height:1.1}
 .rcard h3{margin:6px 0 8px;font:800 28px/1.1 'Barlow Semi Condensed',Barlow,sans-serif}
 .rcard.ok h3{color:var(--go)}.rcard.warn h3{color:#b77d00}.rcard.bad h3{color:var(--stop)}
 .rjoke{font-size:17px;margin:0 0 8px;line-height:1.45}.rsum{font-size:14px;color:var(--mute);margin:0 0 16px}
 .rbtns{display:flex;gap:8px;justify-content:center}
+.mobb{flex-direction:column;align-items:stretch}.mobb .btn{text-decoration:none;text-align:center;justify-content:center}
+#mob .rcard{max-height:calc(100vh - 30px);overflow:auto}
 @keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes fadein{from{opacity:0}}
 .sch .ncol line{stroke-width:9;stroke-linecap:round;opacity:.5;pointer-events:none}
 .b2 .wire.err .wo{stroke:#ff2020;stroke-width:.48;opacity:1}
@@ -328,6 +330,11 @@ ol.steps b{display:block}
   </aside>
 </main>
 <div id="tourRing" hidden></div><div id="tourPings"></div><div id="tour" hidden role="dialog" aria-live="polite"></div>
+<div id="mob" class="rmod" hidden role="dialog" aria-modal="true" aria-labelledby="mobT"><div class="rcard"><div class="remo">💻</div><h3 id="mobT">Tohle patří na počítač</h3>
+<p class="rjoke">Simulátor stykačů je dělaný pro <b>počítač s myší</b> – zapojování vodičů, 3D deska a schéma vedle sebe potřebují velkou obrazovku. Na mobilu se ovládá špatně a některé věci se nevejdou.</p>
+<p class="rsum">Pošlete si odkaz, ať na něj u počítače nezapomenete:</p>
+<div class="rbtns mobb"><a class="btn pri" id="mobMail">✉ Poslat odkaz e-mailem</a><button class="btn" id="mobShare" hidden>Sdílet odkaz…</button><button class="btn" id="mobCopy">Kopírovat odkaz</button></div>
+<div class="rbtns" style="margin-top:10px"><button class="btn" id="mobGo">Rozumím, pokračovat i tak</button></div></div></div>
 <div id="rmod" class="rmod" hidden role="dialog" aria-modal="true" aria-labelledby="rmodT"><div class="rcard"><div class="remo"></div><h3 id="rmodT"></h3><p class="rjoke"></p><p class="rsum"></p><div class="rbtns"><button class="btn" id="rmodErr" hidden>Ukázat chyby</button><button class="btn pri" id="rmodOk">Zavřít</button></div></div></div>
 <script src="js/engine.js"></script>
 <script src="js/parts.js"></script>
