@@ -86,7 +86,7 @@ class Board {
   cyl(r, l, m, x, y, z, p, seg) { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, seg || 20), m); c.rotation.x = Math.PI / 2; c.position.set(x, y, z); c.castShadow = true; (p || this.root).add(c); return c; }
   plane(w, h, t, x, y, z, p, o) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial(Object.assign({ map: t, roughness: 0.7 }, o || {}))); m.position.set(x, y, z); m.userData.skin = 1; (p || this.root).add(m); return m; }
   strip(m, x1, y1, x2, y2, z, p, t) { const L = Math.hypot(x2 - x1, y2 - y1), b = this.box(t || 0.14, L, 0.08, m, (x1 + x2) / 2, (y1 + y2) / 2, z, p); b.rotation.z = -Math.atan2(x2 - x1, y2 - y1); return b; }
-  spring(x, y, z, len, p, axis) { const s = new THREE.Mesh(this.helix, this.mat.spring); s.position.set(x, y, z); s.scale.y = len; if (axis === 'z') s.rotation.x = -Math.PI / 2; p.add(s); return s; }
+  spring(x, y, z, len, p, axis) { const s = new THREE.Mesh(this.helix, this.mat.spring); s.position.set(x, y, z); s.scale.y = len; if (axis === 'z') s.rotation.x = -Math.PI / 2; s.userData.inner = true; p.add(s); return s; }
   dev(id, s) { const d = { id, s, g: new THREE.Group(), T: {}, anchors: [], ge: PARTS.geom(s) }; d.g.userData.dev = id; return d; }
   A(d, t, x, y, z, p) { const o = new THREE.Object3D(); o.position.set(x, y, z); (p || d.g).add(o); d.anchors.push([t, o]); }
   terms(d, r) {
@@ -109,7 +109,7 @@ class Board {
       const c = new THREE.CatmullRomCurve3(P, false, 'centripetal'), geo = new THREE.TubeGeometry(c, Math.max(12, Math.ceil(c.getLength() * 8)), 0.075, 6);
       const t = this.dash.clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, c.getLength() / 0.9), 1);
       const m = new THREE.Mesh(geo, this.M('#7a5536', { metalness: 0.55, roughness: 0.5, emissive: 0x000000, emissiveMap: this.solid }));
-      d.g.add(m); rec.legs.push({ side, m, t });
+      m.userData.inner = true; m.castShadow = false; d.g.add(m); rec.legs.push({ side, m, t });
     });
     (parts || []).forEach(o => { o.material = o.material.clone(); rec.parts.push(o.material); });
     (d.cond = d.cond || []).push(rec);
@@ -235,6 +235,8 @@ class Board {
     this.box(7.4, 4.6, 3.2, br, 0, 0, DZ + 1.6, g);
     this.box(7.4, 1.0, 1.4, br, 0, 1.8, DZ + 3.9, g); this.box(7.4, 1.0, 1.4, br, 0, -1.8, DZ + 3.9, g);
     this.box(7.4, 2.5, 1.2, br2, 0, 0, DZ + 5.2, g);
+    /* výplň mezi řadami svorek – bez ní by mechanismus koukal ven (při průhledných krytech zprůhlední) */
+    this.box(7.4, 2.62, 1.42, br, 0, 0, DZ + 3.9, g);
     this.terms(d);
     const xs = [-2.9, -1.45, 0, 1.45, 2.9];
     this.plane(7.2, 0.4, tex(['1', '97', '3', '95', '5'].map((t, i) => [xs[i], 0, t, 0.3, '#ddd']), 7.2, 0.4, { bg: '#4b2c27' }), 0, 2.3, DZ + 4.62, g);
@@ -275,7 +277,7 @@ class Board {
     const ss = d.ss = new THREE.Group(); ss.position.set(0, -0.55, ZS); g.add(ss);
     this.box(4.2, 0.14, 0.14, blu, 0.35, 0, 0, ss); this.cyl(0.14, 0.3, this.mat.steel, 0, 0, 0, ss, 12);
     this.box(0.1, 0.1, 0.3, blu, 0, 0, 0.15, ss); this.box(0.1, 0.6, 0.1, blu, 0, 0.3, 0.3, ss);
-    this.box(0.4, 0.16, 0.3, this.mat.steel, 0, -1.58, ZS + 0.3 - ZS, g).position.set(0, -1.58, ZS + 0.3);
+    { const an = this.box(0.4, 0.16, 0.3, this.mat.steel, 0, -1.58, ZS + 0.3, g); an.userData.inner = true; }
     d.snap = this.spring(0, -1.5, ZS + 0.3, 1, g); d.snap.scale.set(0.7, 1, 0.7);
     [[1.45, '95', '96'], [-1.45, '97', '98']].forEach(([x, a1, b1]) => {
       const fx = [-0.3, 0.3].map(o => this.box(0.26, 0.14, 0.4, ag, x + o, -0.12, ZS, g));
