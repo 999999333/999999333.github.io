@@ -204,6 +204,8 @@ ol.steps b{display:block}
 .hbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-weight:800;font-size:18px;flex:none}
 .hbtn[aria-expanded=true]{background:var(--ink);color:var(--paper)}
 .hpop{position:fixed;top:60px;right:14px;z-index:40;width:min(390px,calc(100vw - 28px));background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px #0005}
+.hpop .hcred{font-size:14px;border-top:1px solid var(--line);padding-top:10px}.hpop .hcred a{color:inherit;font-weight:600}
+.hpop .hlegal{font-size:12px;color:var(--mute);line-height:1.4}
 .hpop h3{margin:0 0 6px;font:700 20px/1.2 'Barlow Semi Condensed',Barlow,sans-serif}.hpop p{margin:0 0 10px;font-size:15px}
 /* průvodce */
 #tourRing{position:fixed;z-index:60;border-radius:12px;box-shadow:0 0 0 4px var(--hl),0 0 0 9999px #0008;pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
@@ -268,6 +270,8 @@ ol.steps b{display:block}
     <h3>Simulátor stykačů</h3>
     <p>Výukový simulátor stykačových zapojení podle úloh z cvičení. Obvod zapojíte podle schématu na 2D nebo 3D desce, necháte si ho zkontrolovat a hned vyzkoušíte – proud je vidět ve schématu i uvnitř přístrojů.</p>
     <p class="mut">Ovládání každého okna připomene otazníček vpravo dole v daném okně.</p>
+    <p class="hcred">S láskou ukuchtil <b>Karel Vítek</b> · <a href="https://www.linkedin.com/in/karel-vitek/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/999999333/999999333.github.io" target="_blank" rel="noopener">zdrojový kód na GitHubu</a> (open source)</p>
+    <p class="hlegal">Názvy a ochranné známky Schneider Electric (TeSys), OEZ (Minia) a Eaton použité u přístrojů patří jejich vlastníkům. Simulátor je nezávislý výukový projekt a s těmito výrobci není nijak spojen.</p>
     <div class="row" style="margin:0"><button class="btn pri" id="tourAgain">Spustit průvodce znovu</button><button class="btn" id="hpopX">Zavřít</button></div>
   </div>
 </header>
